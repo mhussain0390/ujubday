@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday, Ujala</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="intro-on">
+
+<!-- Intro: countdown, "Finally it's 9 December", fireworks -->
+<div id="intro" aria-hidden="true">
+  <canvas id="fx"></canvas>
+  <div id="count"></div>
+  <div id="finally">Finally,<br>it's <b>9 December</b></div>
+  <button id="skip" type="button">Skip</button>
+</div>
+
+<!-- Reusable balloon shape -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="balloon" viewBox="0 0 100 160">
+    <path d="M50 4C82 4 97 30 97 54c0 31-27 52-47 56C30 106 3 85 3 54 3 30 18 4 50 4Z" fill="currentColor"/>
+    <path d="M44 110h12l-6 9z" fill="currentColor"/><path d="M44 110h12l-6 9z" fill="#000" opacity=".2"/>
+    <ellipse cx="30" cy="36" rx="9" ry="17" transform="rotate(20 30 36)" fill="#fff" opacity=".4"/>
+    <path d="M50 119c-9 12 9 20 0 40" fill="none" stroke="#9a7aa8" stroke-width="1.6"/>
+  </symbol>
+</svg>
+
+<svg id="bunting" aria-hidden="true" preserveAspectRatio="none"></svg>
+
+<main>
+  <section class="hero">
+    <div class="ribbon">Many Many  Happy Returns of the Day</div>
+    <h1>Happy<br>Birthday,<br>Ujala</h1>
+    <p class="date">9 DECEMBER</p>
+    <p class="lead">A day to celebrate you. I wrote a few words, just for you.</p>
+    <button class="btn" id="open">Click Here</button>
+  </section>
+
+  <div class="stage" aria-hidden="true">
+    <svg class="ring" viewBox="0 0 400 400">
+      <defs><path id="circ" d="M200,200 m-185,0 a185,185 0 1,1 370,0 a185,185 0 1,1 -370,0"/></defs>
+      <text font-family="DM Sans, sans-serif" font-weight="700" font-size="17" letter-spacing="8" fill="#7b4dff">
+        <textPath href="#circ">HAPPY BIRTHDAY ★ HAPPY BIRTHDAY ★ HAPPY BIRTHDAY ★</textPath>
+      </text>
+    </svg>
+    <div class="medal" id="medal"><div class="inner"><span>U</span><img id="photo" alt="Ujala"></div></div>
+    <div class="balloon b1"><svg viewBox="0 0 100 160"><use href="#balloon"/></svg></div>
+    <div class="balloon b2"><svg viewBox="0 0 100 160"><use href="#balloon"/></svg></div>
+    <div class="balloon b3"><svg viewBox="0 0 100 160"><use href="#balloon"/></svg></div>
+    <div class="balloon b4"><svg viewBox="0 0 100 160"><use href="#balloon"/></svg></div>
+    <div class="balloon b5"><svg viewBox="0 0 100 160"><use href="#balloon"/></svg></div>
+  </div>
+
+  <div class="ground" aria-hidden="true">
+    <div class="gifts">
+      <svg viewBox="0 0 100 96">
+        <rect x="8" y="32" width="84" height="62" rx="6" fill="#1fb5a8"/>
+        <rect x="4" y="22" width="92" height="18" rx="5" fill="#16938a"/>
+        <rect x="44" y="22" width="12" height="72" fill="#f7b733"/>
+        <path d="M50 22C30 0 14 12 28 22Zm0 0C70 0 86 12 72 22Z" fill="#f7b733"/>
+      </svg>
+      <svg viewBox="0 0 100 130">
+        <rect x="10" y="44" width="80" height="84" rx="6" fill="#7b4dff"/>
+        <rect x="5" y="30" width="90" height="20" rx="5" fill="#5f35d6"/>
+        <rect x="44" y="30" width="12" height="98" fill="#ff5c7a"/>
+        <path d="M50 30C28 2 10 16 26 30Zm0 0C72 2 90 16 74 30Z" fill="#ff5c7a"/>
+        <circle cx="30" cy="80" r="3" fill="#fff" opacity=".6"/><circle cx="70" cy="100" r="3" fill="#fff" opacity=".6"/><circle cx="68" cy="66" r="3" fill="#fff" opacity=".6"/>
+      </svg>
+    </div>
+    <div class="cake">
+      <svg viewBox="0 0 160 160">
+        <ellipse cx="80" cy="152" rx="74" ry="7" fill="#3a1450" opacity=".15"/>
+        <rect x="14" y="98" width="132" height="52" rx="10" fill="#ff8fa3"/>
+        <path d="M14 108q10 14 20 0t20 0 20 0 20 0 20 0 20 0 12 0v-10q0-10-10-10H24q-10 0-10 10Z" fill="#fff"/>
+        <rect x="34" y="62" width="92" height="40" rx="9" fill="#ffd27a"/>
+        <path d="M34 72q9 12 18 0t18 0 18 0 18 0 18 0v-6q0-9-9-9H43q-9 0-9 9Z" fill="#fff"/>
+        <g fill="#1fb5a8"><rect x="56" y="38" width="8" height="24" rx="2"/><rect x="76" y="34" width="8" height="28" rx="2" fill="#7b4dff"/><rect x="96" y="38" width="8" height="24" rx="2" fill="#f7b733"/></g>
+        <g fill="#f7b733"><path class="flame" d="M60 36c-6-7 0-14 0-18 5 4 6 12 0 18Z"/><path class="flame" d="M80 32c-6-7 0-14 0-18 5 4 6 12 0 18Z" style="animation-delay:.15s"/><path class="flame" d="M100 36c-6-7 0-14 0-18 5 4 6 12 0 18Z" style="animation-delay:.3s"/></g>
+        <circle cx="34" cy="128" r="4" fill="#fff" opacity=".7"/><circle cx="80" cy="132" r="4" fill="#fff" opacity=".7"/><circle cx="124" cy="126" r="4" fill="#fff" opacity=".7"/>
+      </svg>
+    </div>
+  </div>
+</main>
+
+<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="ttl">
+  <div class="letter">
+    <button class="close" id="close" aria-label="Close letter">&times;</button>
+    <h2 id="ttl">For Ujala</h2>
+    <p class="note">
+     Happy Bdyy Melaa Kakyy ko hameshaa khush raho aur muskurati raho hamari dosti ko ab 2 saal se bi zada hone wale hain
+     ais arsy mai kafi laraian hui hain lekin hamari dosti kabhi kam nahi hui aur na hi hogi maine kabhi koi female
+     freind nhi bnaye thi you are the one and only female friend i have and i am very happy to have you in my life
+     maine ya choti si effort ki hai apke liye kuke aur tu mai kuch kr ni skta ap har chz se inkar jo kr dete 
+     so maine socha ke ais dafa sab se hath ke kuch alag kia jaye i hope you like it and i wish you a very happy birthday once again and may god bless you with all the happiness in the world
+     Allah apko hamesha khush rakhe aur apke naseeb bht achy kary Ameen..    </p>
+    <hr>
+    <p id="typed"></p>
+    <p class="sign" id="sign">Happy birthday to you.</p>
+  </div>
+</div>
+
+<script>
+  // ---- Settings you can edit ----
+  const PHOTO = "photo.jpeg";   // photo shown in the rotating medallion (leave empty to show the "U" monogram)
+  const LETTER = "You are a very special girl. I silently thank you for coming into my life. Today, I wish you all the best, good health, and lots of joy. I hope we will celebrate many more birthdays together.";
+
+  if (PHOTO) { document.getElementById("photo").src = PHOTO; document.getElementById("medal").classList.add("has-photo"); }
+
+  // Bunting (flag garland) across the top
+  (function () {
+    const svg = document.getElementById("bunting"), W = 1200, H = 110, n = 16;
+    const colors = ["#ff5c7a", "#f7b733", "#1fb5a8", "#7b4dff", "#4cc3ff"];
+    svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+    const sag = x => 8 + 34 * Math.sin(Math.PI * x / W);
+    let out = `<path d="M0 8 Q${W / 2} 76 ${W} 8" fill="none" stroke="#8a5aa0" stroke-width="2"/>`;
+    for (let i = 0; i < n; i++) {
+      const x = (i + .5) * W / n, y = 8 + 68 * (1 - Math.pow(2 * x / W - 1, 2)) / 2 * 1; // follows the curve
+      const cy = y, w = 26;
+      out += `<polygon points="${x - w},${cy} ${x + w},${cy} ${x},${cy + 52}" fill="${colors[i % 5]}"/>`;
+    }
+    svg.innerHTML = out;
+  })();
+
+  // Confetti
+  function confetti(n) {
+    const colors = ["#ff5c7a", "#f7b733", "#1fb5a8", "#7b4dff", "#4cc3ff"];
+    for (let i = 0; i < n; i++) {
+      const c = document.createElement("div");
+      c.className = "confetti";
+      const s = 6 + Math.random() * 8;
+      c.style.cssText = `left:${Math.random() * 100}%;width:${s}px;height:${s * (Math.random() > .5 ? 1 : 2)}px;` +
+        `background:${colors[i % 5]};border-radius:${Math.random() > .6 ? "50%" : "2px"};` +
+        `--x:${(Math.random() - .5) * 200}px;--r:${Math.random() * 720}deg;` +
+        `animation-duration:${3 + Math.random() * 4}s;animation-delay:${Math.random() * 1.2}s`;
+      document.body.appendChild(c);
+      c.addEventListener("animationend", () => c.remove());
+    }
+  }
+
+  // Balloon colors on each <use>
+  // (colors are set through the CSS class on each .balloon wrapper)
+
+
+  // ---- Intro sequence ----
+  (function () {
+    const intro = document.getElementById("intro"), count = document.getElementById("count"),
+          fin = document.getElementById("finally"), cv = document.getElementById("fx"), ctx = cv.getContext("2d");
+    const colors = ["#ff5c7a", "#f7b733", "#1fb5a8", "#7b4dff", "#4cc3ff"];
+    let W, H, rockets = [], parts = [], raf, launcher, done = false, running = false, timers = [];
+
+    function size() { W = cv.width = innerWidth; H = cv.height = innerHeight; }
+    size(); addEventListener("resize", size);
+
+    function tick(n) {
+      count.textContent = n;
+      count.classList.remove("pop"); void count.offsetWidth; count.classList.add("pop");
+    }
+    function launch() {
+      rockets.push({ x: W * (.15 + Math.random() * .7), y: H, ty: H * (.15 + Math.random() * .35), vy: -(9 + Math.random() * 3) });
+    }
+    function burst(x, y) {
+      const base = colors[Math.floor(Math.random() * 5)], n = 70;
+      for (let i = 0; i < n; i++) {
+        const a = Math.PI * 2 * i / n, s = 1.5 + Math.random() * 4.5;
+        parts.push({ x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, life: 1, c: Math.random() > .25 ? base : colors[Math.floor(Math.random() * 5)] });
+      }
+    }
+    function loop() {
+      ctx.globalCompositeOperation = "destination-out";
+      ctx.fillStyle = "rgba(0,0,0,.22)"; ctx.fillRect(0, 0, W, H);
+      ctx.globalCompositeOperation = "source-over";
+      rockets = rockets.filter(r => {
+        r.y += r.vy; r.vy *= .985;
+        ctx.fillStyle = "#7b4dff"; ctx.beginPath(); ctx.arc(r.x, r.y, 3, 0, 7); ctx.fill();
+        if (r.y <= r.ty) { burst(r.x, r.y); return false; }
+        return true;
+      });
+      parts = parts.filter(p => {
+        p.x += p.vx; p.y += p.vy; p.vy += .05; p.vx *= .985; p.life -= .014;
+        if (p.life <= 0) return false;
+        ctx.globalAlpha = p.life; ctx.fillStyle = p.c;
+        ctx.beginPath(); ctx.arc(p.x, p.y, 2.8, 0, 7); ctx.fill();
+        return true;
+      });
+      ctx.globalAlpha = 1;
+      raf = requestAnimationFrame(loop);
+    }
+    function startFireworks() {
+      running = true; loop(); launch(); launch();
+      launcher = setInterval(() => { launch(); if (Math.random() > .5) launch(); }, 450);
+    }
+    function finish() {
+      if (done) return; done = true;
+      timers.forEach(clearTimeout); clearInterval(launcher);
+      document.body.classList.add("entering");
+      document.body.classList.remove("intro-on");   // main page rises from the bottom
+      intro.classList.add("hide");
+      setTimeout(() => confetti(70), 900);
+      setTimeout(() => { document.body.classList.remove("entering"); cancelAnimationFrame(raf); intro.remove(); }, 1500);
+    }
+    const at = (ms, fn) => timers.push(setTimeout(fn, ms));
+    at(400,  () => tick(3));
+    at(1400, () => tick(2));
+    at(2400, () => tick(1));
+    at(3400, () => { count.style.display = "none"; fin.classList.add("show"); startFireworks(); });
+    at(9000, finish);
+    document.getElementById("skip").addEventListener("click", finish);
+  })();
+
+  // Letter
+  const overlay = document.getElementById("overlay"), typed = document.getElementById("typed"), sign = document.getElementById("sign");
+  let timer = null;
+  function openLetter() {
+    overlay.classList.add("open"); typed.textContent = ""; sign.style.opacity = 0;
+    confetti(60);
+    let i = 0; clearInterval(timer);
+    timer = setInterval(() => {
+      typed.textContent += LETTER[i++];
+      if (i >= LETTER.length) { clearInterval(timer); sign.style.opacity = 1; }
+    }, 35);
+    document.getElementById("close").focus();
+  }
+  function closeLetter() { clearInterval(timer); overlay.classList.remove("open"); document.getElementById("open").focus(); }
+  document.getElementById("open").addEventListener("click", openLetter);
+  document.getElementById("close").addEventListener("click", closeLetter);
+  overlay.addEventListener("click", e => { if (e.target === overlay) closeLetter(); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape") closeLetter(); });
+</script>
+</body>
+</html>
